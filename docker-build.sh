@@ -40,15 +40,21 @@ apt-get install -qy --no-install-recommends \
     procps \
     libcap2-bin \
     tzdata
-echo 'deb https://www.ui.com/downloads/unifi/debian stable ubiquiti' | tee /etc/apt/sources.list.d/100-ubnt-unifi.list
-tryfail apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 06E85760C0A52C50
+# UniFi itself is installed from PKGURL below, so the Ubiquiti apt repo (and the
+# deprecated apt-key import) is not needed.
 
 if [ -d "/usr/local/docker/pre_build/$(dpkg --print-architecture)" ]; then
     find "/usr/local/docker/pre_build/$(dpkg --print-architecture)" -type f -exec '{}' \;
 fi
 
-curl -L -o ./unifi.deb "${1}"
-apt -qy install ./unifi.deb
+# Ubuntu 24.04 ships no MongoDB package anymore; UniFi needs MongoDB 3.6 - 8.0.
+# Use the official MongoDB 8.0 repository (supports Ubuntu 24.04 "noble").
+curl -fsSL https://pgp.mongodb.com/server-8.0.asc | gpg --dearmor -o /usr/share/keyrings/mongodb-server-8.0.gpg
+echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg ] https://repo.mongodb.org/apt/ubuntu noble/mongodb-org/8.0 multiverse" > /etc/apt/sources.list.d/mongodb-org-8.0.list
+apt-get update
+
+curl -fL -o ./unifi.deb "${1}"
+apt-get install -qy --no-install-recommends ./unifi.deb
 rm -f ./unifi.deb
 chown -R unifi:unifi /usr/lib/unifi
 rm -rf /var/lib/apt/lists/*
