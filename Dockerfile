@@ -1,6 +1,9 @@
-FROM golang:1.24-bullseye AS permset
+FROM golang:1.27-bookworm AS permset
 WORKDIR /src
+# Pinned: the resulting binary is installed setuid root
+ARG PERMSET_REF=2a176570f64c7524456bf446100053e33b7fe9bf
 RUN git clone https://github.com/jacobalberty/permset.git /src && \
+    git checkout --detach "${PERMSET_REF}" && \
     mkdir -p /out && \
     go build -ldflags "-X main.chownDir=/unifi" -o /out/permset
 
@@ -10,7 +13,7 @@ LABEL maintainer="Matthias Lüttermann <matthias@luettermann.de>"
 
 ARG DEBIAN_FRONTEND=noninteractive
 
-ARG PKGURL=https://dl.ui.com/unifi/10.6.109/unifi_sysvinit_all.deb
+ARG PKGURL=https://dl.ui.com/unifi/10.6.111/unifi_sysvinit_all.deb
 
 ENV BASEDIR=/usr/lib/unifi \
     DATADIR=/unifi/data \

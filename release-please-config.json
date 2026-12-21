@@ -41,7 +41,7 @@
   ],
   "packages": {
     ".": {
-      "package-name": "certificate-resolver-ui",
+      "package-name": "unifi",
       "initial-version": "10.6.109",
       "changelog-path": "CHANGELOG.md",
       "extra-files": [
