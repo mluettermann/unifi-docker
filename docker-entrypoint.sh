@@ -24,8 +24,10 @@ exit_handler() {
         sleep 1
     done
     # shutdown mongod
-    if [ -f ${MONGOLOCK} ]; then
-        mongo localhost:${MONGOPORT} --eval "db.getSiblingDB('admin').shutdownServer()" >/dev/null 2>&1
+    # (MongoDB 8 no longer ships the legacy "mongo" shell; SIGTERM is a clean shutdown)
+    if pkill -TERM -x mongod; then
+        log "Waiting for mongod to shut down"
+        while pgrep -x mongod >/dev/null; do sleep 0.5; done
     fi
     exit ${?};
 }
@@ -36,7 +38,6 @@ trap 'kill ${!}; exit_handler' SIGHUP SIGINT SIGQUIT SIGTERM
 
 
 # vars similar to those found in unifi.init
-MONGOPORT=27117
 
 CODEPATH=${BASEDIR}
 DATALINK=${BASEDIR}/data
@@ -53,7 +54,6 @@ JVM_MAX_HEAP_SIZE=${JVM_MAX_HEAP_SIZE:-1024M}
 #ENABLE_UNIFI=yes
 
 
-MONGOLOCK="${DATAPATH}/db/mongod.lock"
 JVM_EXTRA_OPTS="${JVM_EXTRA_OPTS} --add-opens=java.base/java.time=ALL-UNNAMED -Dunifi.datadir=${DATADIR} -Dunifi.logdir=${LOGDIR} -Dunifi.rundir=${RUNDIR}"
 PIDFILE=/var/run/unifi/unifi.pid
 
