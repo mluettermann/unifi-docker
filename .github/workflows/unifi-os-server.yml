@@ -1,0 +1,21 @@
+# Startet die UniFi-OS-Server-Einrichtung auf einem Wegwerf-Rechner und prüft sie.
+# Veröffentlicht nichts.
+name: UniFi OS Server test
+
+on:
+  push:
+    paths: ["unifi-os-server/**", ".github/workflows/unifi-os-server.yml"]
+  pull_request:
+    paths: ["unifi-os-server/**", ".github/workflows/unifi-os-server.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: unifi-os-server/test.sh

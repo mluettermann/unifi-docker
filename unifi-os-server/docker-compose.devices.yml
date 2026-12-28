@@ -1,0 +1,11 @@
+# Ports für die UniFi-Geräte. Erst beim Umzug aktivieren, wenn der alte
+# Controller gestoppt ist: beide benutzen dieselben Ports.
+services:
+  unifi-os-server:
+    ports:
+      - "8080:8080/tcp" # Verbindung der Geräte zum Controller
+      - "3478:3478/udp" # STUN
+      - "10001:10002/udp" # Geräteerkennung
+      - "6789:6789/tcp" # Speedtest
+      - "8880-8882:8880-8882/tcp" # Gästeportal, HTTP
+      - "8444:8444/tcp" # Gästeportal, HTTPS (früher 8843)
