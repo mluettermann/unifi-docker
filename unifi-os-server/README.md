@@ -4,6 +4,8 @@ Ersetzt den alten UniFi Network Server aus diesem Repo durch UniFi OS Server, we
 als Docker-Container auf einem Linux-Server. Der neue Server wird neben dem laufenden
 alten vorbereitet. Umgeschaltet wird erst, wenn das Backup im neuen Server stimmt.
 
+Du verwendest Portainer? Dann nimm die [Anleitung für Portainer](PORTAINER.md).
+
 **Gut zu wissen**
 
 - Ubiquiti bietet UniFi OS Server
