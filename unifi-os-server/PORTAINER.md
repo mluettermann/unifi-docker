@@ -20,8 +20,10 @@ Lange Java-Ausgaben mit `logback` stammen vom alten Controller.
 
 ## 2. Backup probeweise einspielen
 
-Die Network-Version im neuen Server muss mindestens so neu sein wie die im alten. Das Image
-bringt 10.6.109 mit. Dann wie im [README, Schritt 3](README.md#3-backup-probeweise-einspielen).
+Zuerst die Version des alten Controllers prüfen: In Portainer den Container
+`unifi_controller` öffnen, **Console > Connect** wählen und `dpkg-query -W unifi` eingeben.
+Das Image des neuen Servers bringt 10.6.109 mit. Zeigt der alte eine neuere Version, vorher auf
+dem Linux-Server `./install-network.sh VERSION` ausführen. Dann wie im [README, Schritt 3](README.md#3-backup-probeweise-einspielen).
 
 ## 3. Umschalten
 
