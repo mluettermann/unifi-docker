@@ -6,6 +6,14 @@ und Einschränkungen stehen dort.
 Wichtig: Als **Stack** anlegen, nicht über „Add container“. Die nötige Einstellung
 `cgroup: host` kommt nur über den Stack sicher an.
 
+**Leere Ordner verwenden.** Der neue Server braucht eigene, leere Datenordner. Liegt dort schon
+die Datenbank eines klassischen UniFi-Containers, auch nur von einem kurzen Fehlversuch,
+übernimmt das neue Image sie. Es bringt aber MongoDB 3.6 mit und kann Dateien neuerer Versionen
+nicht lesen. Die Oberfläche bleibt dann bei „UniFi OS Server Booting“ stehen, und in
+`/data/unifi/logs/mongod.log` steht `WiredTiger metadata corruption detected`. Dann den Stack
+stoppen, seinen Datenordner umbenennen und mit einem leeren neu beginnen. Eigene Stack-Dateien mit
+einem Mount auf `/var/lib/unifi` sind dafür besonders anfällig, er ist nur für Upgrades nötig.
+
 ## 1. Stack anlegen (der alte Controller läuft weiter)
 
 1. In Portainer **Stacks > Add stack**, Name `unifi-os-server`, **Web editor**.
